@@ -37,9 +37,19 @@ def make_pipeline(model, spec, params=None):
 def main():
     import argparse
     parser = argparse.ArgumentParser()
+    parser.add_argument('--stage', choices=['full', 'verify', 'compare'], default='full',
+                        help='full trains; verify checks saved artifacts; compare derives paired gains without training')
     parser.add_argument('--data',default='data/listings.csv')
     parser.add_argument('--output',default='results/final_experiment')
     args = parser.parse_args()
+    if args.stage == 'verify':
+        from .verify import verify
+        print(json.dumps(verify(args.output, args.data), indent=2))
+        return
+    if args.stage == 'compare':
+        from .compare import write_comparisons
+        write_comparisons(args.output)
+        return
     out = Path(args.output)
     out.mkdir(parents=True,exist_ok=True)
     if (out/'final_evaluation.csv').exists():
