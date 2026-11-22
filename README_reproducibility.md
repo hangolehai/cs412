@@ -1,16 +1,31 @@
 # Reproducing the final experiment
 
-Run from the repository root with a working Python 3.12 environment:
+## Final presentation notebook
+
+[notebooks/02_final_analysis.ipynb](notebooks/02_final_analysis.ipynb) is the executed final research presentation. All 21 cells completed successfully with no retraining; hashes confirmed the original notebook and saved experiment artifacts were unchanged. Independent visual inspection of rendered figures was not completed.
+
+After installing the recorded experiment dependencies, install `matplotlib jupyter ipykernel nbformat nbclient` in the same environment. See [README section 5](README.md#5-read-and-run-the-final-research-notebook) for Windows/macOS commands and kernel selection. Open the final notebook and restart/run all cells. It resolves paths from the repository root or `notebooks/`, requires the original dataset, and reads `results/final_experiment/`. It calls the shared verifier and checks paired ablations; no search, model fitting, or comparison-file writes occur. Its final cell displays the recorded experiment versions and active notebook versions.
+
+The notebook distinguishes fixed-setting CV, selection CV, and the previously explored holdout; residuals use actual minus predicted. Section 10 contains Ha’s pending-analysis placeholder. The original notebook remains the preliminary experiment and should not be rerun as the final presentation workflow. Training commands below remain a separate, optional workflow.
+
+
+For complete Windows PowerShell and macOS Terminal setup instructions, start with
+[README.md](README.md). Run from the repository root with Python 3.12 and the
+original uncompressed dataset at `data/listings.csv`:
 
 ```powershell
 python -m venv .venv-experiment
-.venv-experiment/Scripts/python.exe -m pip install pandas numpy scikit-learn xgboost pytest
+.venv-experiment/Scripts/python.exe -m pip install -r results/final_experiment/requirements.txt
+.venv-experiment/Scripts/python.exe -m pip install pytest
+.venv-experiment/Scripts/python.exe -m airbnb_experiment --stage verify
 .venv-experiment/Scripts/python.exe -m pytest tests -q
-.venv-experiment/Scripts/python.exe -m airbnb_experiment
+.venv-experiment/Scripts/python.exe -m airbnb_experiment --stage compare
 ```
 
-On Unix, substitute `.venv-experiment/bin/python`. After a completed run, install
-`results/final_experiment/requirements.txt` for the recorded package versions.
+On macOS, create the environment with `python3.12 -m venv .venv-experiment`
+and substitute `./.venv-experiment/bin/python` in the commands above. The commands
+verify saved results and generate comparisons without rerunning the experiment.
+For optional training, use `--stage full --output results/my_experiment`.
 Use `--data PATH` for CSV or gzip input, and `--output PATH` for a fresh run directory.
 Completed output directories cannot be overwritten. The original notebook and
 preliminary results are preserved. The original local environment had a missing
