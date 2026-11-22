@@ -1,0 +1,73 @@
+{
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "seed": 42,
+  "seconds": 4607.185198900057,
+  "data_sha256": "b5e7d07466bb09494e3b4ab14b52469c0e6760c1d439ac48eb6b7d0af8510e8f",
+  "search_spaces": {
+    "RF": {
+      "n_estimators": [
+        120,
+        240,
+        400
+      ],
+      "max_depth": [
+        null,
+        10,
+        20
+      ],
+      "min_samples_leaf": [
+        1,
+        2,
+        4
+      ],
+      "max_features": [
+        0.7,
+        1.0
+      ]
+    },
+    "XGB": {
+      "n_estimators": [
+        180,
+        300,
+        450
+      ],
+      "max_depth": [
+        3,
+        5,
+        7
+      ],
+      "learning_rate": [
+        0.03,
+        0.06,
+        0.1
+      ],
+      "subsample": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "min_child_weight": [
+        1,
+        5
+      ],
+      "reg_lambda": [
+        1,
+        5
+      ]
+    }
+  }
+}

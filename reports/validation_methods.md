@@ -31,3 +31,11 @@ predictive associations, not causal effects.
 6. Explain that incremental amenity percentage uses B+L MAE as its denominator.
 
 Populate numerical findings only from completed experiment outputs.
+
+## Completed verification
+
+Eight automated tests passed, including notebook preprocessing parity across 7,373 rows, deterministic split/fold reconstruction, independent final metric calculation, fixed CV aggregation, tuning ranks/aggregates, winner selection, matched-fold formulas and malformed-fold rejection. See reports/preprocessing_parity.md and feature_ablation_interpretation.md. No retraining was needed.
+
+Fold validation sizes are 1180,1180,1180,1179,1179; training sizes are 4718,4718,4718,4719,4719. These are reconstructed from the manifest and documented KFold settings, not independently logged historical fit sizes. Both fixed and tuned candidates participate in final selection. Fixed summary SD uses ddof=1; sklearn search SD uses ddof=0. Ablation percentages are ratios of mean gains to the specific original mean, not means of fold percentages.
+
+Historical provenance gaps: run timestamp, source commit and complete estimator defaults were not saved. Current artifact hashes are recorded separately. Agreement with the notebook does not prove semantic parser correctness. Coordinate substantive parser corrections with the data-quality owner before changing shared behavior.

@@ -1,0 +1,27 @@
+{
+    "verified_at_utc":  "2026-11-22T21:57:00.5295919Z",
+    "notebook_sha256":  "a3eeb0f3d338efa2a93eeeed600fc050cc9093c26056b73f6a073f76267691be",
+    "artifact_sha256":  {
+                            "cv_fold_results.csv":  "04017a656c50cb8324be04e09e31cb0256ce7f3e6716e8bed2b99ee13c2fd2ad",
+                            "cv_summary.csv":  "f08a4a6882a34b4b04efb569d93cf86a8396ab220fba88a405d7bcf4f2962c13",
+                            "feature_ablation.csv":  "0bc9b02e4bee58b7e7c436ebf5f4c7f7f26d4f3f9dbf3ba4ee5903fb6ee08634",
+                            "feature_improvements.csv":  "a8e8099e6e004e05762e3fcd8112aaa0fe06c1ea858fd3f39988132ff90611d2",
+                            "feature_interactions.csv":  "2c5c9786363d4afb6a1c7a6d645f7ff1ecc2b7f7801382d402e6b6392c4515bb",
+                            "filtering_log.csv":  "5c47085497ff6ba6fb6e6124f0a8400c4493f0b4b995603492819cb8c3655941",
+                            "final_evaluation.csv":  "1c79984251239121e590df483b4737a4ffd807e334e66f5d6bd2a36ec222234f",
+                            "final_predictions.csv":  "03bb7c30f7f95d6c0824cbea8f041d17221d275e23df1bcecd1254b9190a3c9a",
+                            "metadata.json":  "d6535142cc4f8d6a56b5d7dee1d5b796deb6243a0af5d38a984408e85917049e",
+                            "requirements.txt":  "84dc219a2e6d4fade1cfd45124de602a0764db9241b6e359a5e1663d68bf75bc",
+                            "selected_model_params.json":  "64ad3220574bd97e1cc54e9971920380fcd9fa128065065acf3f2f934ff591d8",
+                            "test_manifest.csv":  "0d5dd877b25e7dc9328ff90184d7c24f0d9d4f74774962a630186ec763def00e",
+                            "train_manifest.csv":  "8c2e6eefdb0ec4183781f6f9360ba532f0966e8ca67ec2bf8100c5c1db56972e",
+                            "tuning_results.csv":  "ab3551c7d539431d045f96e235723e8f4e28e7bcb69dfe09b4ac13842cdbca53"
+                        },
+    "historical_unknowns":  [
+                                "run timestamp",
+                                "source revision",
+                                "complete estimator defaults"
+                            ],
+    "tests_passed":  8,
+    "note":  "Current audit, not reconstructed historical provenance. No retraining."
+}
