@@ -1,0 +1,8 @@
+amenity,listings_flagged,distinct_matched_strings,distinct_near_miss_strings,near_miss_listing_mentions,suspicious_matched_strings,top_near_miss
+wifi,7298,412,1,1350,0,ethernet connection (1350)
+parking,6051,40,8,150,0,free residential garage on premises – 1 space (58)
+air_conditioning,7027,6,1,55,0,heating - split type ductless system (55)
+kitchen,6790,2,33,6258,0,cooking basics (5931)
+washer,5667,9,19,4274,0,dishwasher (4247)
+dryer,5246,9,2,7117,0,hair dryer (6252)
+pool,561,33,27,597,0,pool table (426)

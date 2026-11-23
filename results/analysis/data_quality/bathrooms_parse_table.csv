@@ -1,0 +1,37 @@
+text,count_raw,count_retained,parsed_value,parsed_nunique,flag_unparsed,flag_half_bath,flag_zero,flag_over_10
+1 bath,4171,3439,1.0,1,False,False,False,False
+2 baths,1635,1437,2.0,1,False,False,False,False
+1 shared bath,772,677,1.0,1,False,False,False,False
+1 private bath,634,544,1.0,1,False,False,False,False
+3 baths,273,244,3.0,1,False,False,False,False
+1.5 baths,238,205,1.5,1,False,False,False,False
+2 shared baths,219,187,2.0,1,False,False,False,False
+2.5 baths,214,196,2.5,1,False,False,False,False
+3.5 baths,127,108,3.5,1,False,False,False,False
+4 baths,95,87,4.0,1,False,False,False,False
+1.5 shared baths,93,83,1.5,1,False,False,False,False
+,32,32,,0,True,False,False,False
+4.5 baths,29,21,4.5,1,False,False,False,False
+3 shared baths,26,17,3.0,1,False,False,False,False
+6 baths,24,14,6.0,1,False,False,False,False
+0 baths,22,18,0.0,1,False,False,True,False
+2.5 shared baths,21,21,2.5,1,False,False,False,False
+5 baths,15,13,5.0,1,False,False,False,False
+Half-bath,7,6,0.5,1,False,True,False,False
+0 shared baths,7,7,0.0,1,False,False,True,False
+8 baths,5,0,8.0,1,False,False,False,False
+7 baths,5,3,7.0,1,False,False,False,False
+5.5 baths,5,2,5.5,1,False,False,False,False
+9 baths,4,1,9.0,1,False,False,False,False
+6.5 baths,4,3,6.5,1,False,False,False,False
+2 private baths,4,4,2.0,1,False,False,False,False
+Shared half-bath,2,0,0.5,1,False,True,False,False
+Private half-bath,2,1,0.5,1,False,True,False,False
+12 baths,2,0,12.0,1,False,False,False,True
+7.5 baths,2,1,7.5,1,False,False,False,False
+10 baths,1,0,10.0,1,False,False,False,False
+25 baths,1,1,25.0,1,False,False,False,True
+8.5 baths,1,0,8.5,1,False,False,False,False
+3 private baths,1,1,3.0,1,False,False,False,False
+13 baths,1,0,13.0,1,False,False,False,True
+15 baths,1,0,15.0,1,False,False,False,True

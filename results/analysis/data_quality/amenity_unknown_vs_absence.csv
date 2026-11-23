@@ -1,0 +1,4 @@
+status,raw_rows,retained_rows,retained_train,retained_test
+missing,0,0,0,0
+empty_list,3,2,2,0
+present,8692,7371,5896,1475
