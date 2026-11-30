@@ -9,7 +9,7 @@ from airbnb_experiment.data import load_and_clean, engineer_features
 
 
 def notebook_reference():
-    notebook = json.loads(Path('notebooks/CS412_Airbnb_Cursor_Ready.ipynb').read_text(encoding='utf-8'))
+    notebook = json.loads(Path('notebooks/preliminary.ipynb').read_text(encoding='utf-8'))
     namespace = dict(ast=ast, json=json, re=re, np=np, pd=pd,
                      raw=pd.read_csv('data/listings.csv', low_memory=False))
     for marker in ['PRICE_MIN, PRICE_MAX =', 'base_numeric =']:

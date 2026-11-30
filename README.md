@@ -3,7 +3,7 @@
 
 **Research question:** How much do location and amenity features improve prediction accuracy for advertised nightly Airbnb listing prices in Chicago?
 
-Start with the executed [final notebook](notebooks/02_final_analysis.ipynb). Viewing its saved results needs no training. The selected **XGBoost B+L+A** model has reused-holdout **MAE $77.32, RMSE $131.62, and R² 0.6264**. R² is the coefficient of determination, not Pearson R.
+Start with the executed [final notebook](notebooks/final_analysis.ipynb). Viewing its saved results needs no training. The selected **XGBoost B+L+A** model has reused-holdout **MAE $77.32, RMSE $131.62, and R² 0.6264**. R² is the coefficient of determination, not Pearson R.
 
 ## Team
 
@@ -36,12 +36,12 @@ requirements.txt                Recorded core + validated review dependencies
  airbnb_experiment/             Preprocessing, runner, verification, comparison
  analysis/                      Data audit, error, OOF, importance, robustness scripts
  notebooks/
-   02_final_analysis.ipynb       Final saved-results notebook
-   CS412_Airbnb_Cursor_Ready.ipynb  Preserved preliminary experiment
+   final_analysis.ipynb         Final saved-results notebook
+   preliminary.ipynb            Preserved preliminary experiment
  results/
    final_experiment/            Authoritative CV, tuning, split, prediction artifacts
    analysis/                    Saved analysis tables and report figures
-   *.csv, *.png                 Preserved preliminary results
+   preliminary_results.csv      Preserved preliminary results
  reports/                       Methodology, analysis and historical handoffs
  presentation/                  Delivery status; final slides still missing
  tests/                         Parser, parity, experiment and artifact checks
@@ -82,7 +82,7 @@ Verification checks source hash, filtering, split/folds, CV aggregates, tuning r
 
 ## Run the final notebook
 
-Read [02_final_analysis.ipynb](notebooks/02_final_analysis.ipynb) directly, or install the optional Jupyter UI in the environment above:
+Read [final_analysis.ipynb](notebooks/final_analysis.ipynb) directly, or install the optional Jupyter UI in the environment above:
 
 ```bash
 python -m pip install jupyter
