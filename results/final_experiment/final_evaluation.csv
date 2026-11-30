@@ -1,0 +1,2 @@
+model,feature_group,MAE,RMSE,R2,warning
+XGB,B+L+A,77.31576545433433,131.62172783126599,0.6264175147599524,Previously used for exploratory model comparison; not independent confirmatory evidence.

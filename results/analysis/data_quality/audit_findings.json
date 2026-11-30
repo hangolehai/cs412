@@ -1,0 +1,132 @@
+{
+  "retained": 7373,
+  "missing_bathrooms_retained": 32,
+  "bathroom_texts": 35,
+  "unparsed_texts": [],
+  "over_10": [
+    {
+      "text": "12 baths",
+      "parsed_value": 12.0,
+      "count_raw": 2
+    },
+    {
+      "text": "25 baths",
+      "parsed_value": 25.0,
+      "count_raw": 1
+    },
+    {
+      "text": "13 baths",
+      "parsed_value": 13.0,
+      "count_raw": 1
+    },
+    {
+      "text": "15 baths",
+      "parsed_value": 15.0,
+      "count_raw": 1
+    }
+  ],
+  "half_baths": [
+    {
+      "text": "Half-bath",
+      "parsed_value": 0.5,
+      "count_raw": 7
+    },
+    {
+      "text": "Shared half-bath",
+      "parsed_value": 0.5,
+      "count_raw": 2
+    },
+    {
+      "text": "Private half-bath",
+      "parsed_value": 0.5,
+      "count_raw": 2
+    }
+  ],
+  "amenity_summary": [
+    {
+      "amenity": "wifi",
+      "listings_flagged": 7298,
+      "distinct_matched_strings": 412,
+      "distinct_near_miss_strings": 1,
+      "near_miss_listing_mentions": 1350,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "ethernet connection (1350)"
+    },
+    {
+      "amenity": "parking",
+      "listings_flagged": 6051,
+      "distinct_matched_strings": 40,
+      "distinct_near_miss_strings": 8,
+      "near_miss_listing_mentions": 150,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "free residential garage on premises \u2013 1 space (58)"
+    },
+    {
+      "amenity": "air_conditioning",
+      "listings_flagged": 7027,
+      "distinct_matched_strings": 6,
+      "distinct_near_miss_strings": 1,
+      "near_miss_listing_mentions": 55,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "heating - split type ductless system (55)"
+    },
+    {
+      "amenity": "kitchen",
+      "listings_flagged": 6790,
+      "distinct_matched_strings": 2,
+      "distinct_near_miss_strings": 33,
+      "near_miss_listing_mentions": 6258,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "cooking basics (5931)"
+    },
+    {
+      "amenity": "washer",
+      "listings_flagged": 5667,
+      "distinct_matched_strings": 9,
+      "distinct_near_miss_strings": 19,
+      "near_miss_listing_mentions": 4274,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "dishwasher (4247)"
+    },
+    {
+      "amenity": "dryer",
+      "listings_flagged": 5246,
+      "distinct_matched_strings": 9,
+      "distinct_near_miss_strings": 2,
+      "near_miss_listing_mentions": 7117,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "hair dryer (6252)"
+    },
+    {
+      "amenity": "pool",
+      "listings_flagged": 561,
+      "distinct_matched_strings": 33,
+      "distinct_near_miss_strings": 27,
+      "near_miss_listing_mentions": 597,
+      "suspicious_matched_strings": 0,
+      "top_near_miss": "pool table (426)"
+    }
+  ],
+  "empty_amenity_lists_raw": 3,
+  "empty_amenity_lists_retained": 2,
+  "empty_in_train": 2,
+  "empty_in_test": 0,
+  "coordinate_flags": 0,
+  "duplicate_ids": 0,
+  "near_duplicate_groups": 202,
+  "near_duplicate_rows": 643,
+  "near_duplicate_groups_with_different_prices": 174,
+  "leakage_groups": 81,
+  "leakage_rows": 316,
+  "excluded_last_review_missing_share": 0.3909895414320193,
+  "retained_last_review_missing_share": 0.1245083412450834,
+  "excluded_reviews_mean": 20.904263877715206,
+  "retained_reviews_mean": 73.15746643157466,
+  "reviews_smd": -0.494763746261211,
+  "feature_group_sizes": {
+    "Baseline": 10,
+    "Baseline + location": 14,
+    "Baseline + location + amenities": 22,
+    "Baseline + amenities": 18
+  }
+}

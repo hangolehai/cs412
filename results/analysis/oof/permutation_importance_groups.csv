@@ -1,0 +1,4 @@
+unit,mean_mae_increase_usd,sd_mae_increase_usd,n_repeats
+group:baseline,97.78984366047445,4.369555530393275,50
+group:location,26.622647231750918,2.0688887524706066,50
+group:amenities,11.1687855885411,1.4778723447970972,50

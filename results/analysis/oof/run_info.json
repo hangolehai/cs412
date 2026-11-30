@@ -1,0 +1,29 @@
+{
+  "fold_mae": {
+    "1": 75.77058986101696,
+    "2": 76.8926821059322,
+    "3": 75.51300691355932,
+    "4": 73.33724149957591,
+    "5": 80.3852564961832
+  },
+  "saved_fold_mae": {
+    "1": 75.09334843629094,
+    "2": 76.76081039871603,
+    "3": 75.24393262009701,
+    "4": 73.19047484490909,
+    "5": 81.19283455225045
+  },
+  "max_absolute_difference": 0.8075780560672428,
+  "mean_fold_mae": 76.37975537525351,
+  "reproduction_note": "Same parameters, seed, and folds as the saved selected candidate. Fold MAE is not bit-identical to results/final_experiment/tuning_results.csv; tables below describe this local refit, not the original serialized predictions.",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "seconds": 0.7895224169915309,
+  "rows": 5898,
+  "note": "Parameters were chosen on these same folds, so the OOF error has mild selection optimism."
+}

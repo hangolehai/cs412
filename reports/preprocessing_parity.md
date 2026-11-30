@@ -1,0 +1,3 @@
+# Preprocessing parity
+
+Executed notebook cleaning and engineering cells without training or output writes. Compared 7,373 retained rows, their indices, target values, all 22 predictors, missing-value positions, bathroom counts, seven amenity indicators, amenity counts, downtown distance, and ordered B/B+L/B+L+A definitions. Numeric tolerance: 1e-12; categorical comparisons exact. Zero mismatches; no examples to report. B+A is new. No experiment-changing difference found. This verifies agreement with the current notebook, not semantic correctness of every parser rule. Coordinate any parser correction with Ha and Viet before changing preprocessing or rerunning affected results.

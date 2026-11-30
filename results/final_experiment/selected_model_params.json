@@ -1,0 +1,17 @@
+{
+  "feature_group": "B+L+A",
+  "model": "XGB",
+  "params": {
+    "subsample": 0.8,
+    "reg_lambda": 5,
+    "n_estimators": 300,
+    "min_child_weight": 5,
+    "max_depth": 7,
+    "learning_rate": 0.06,
+    "colsample_bytree": 1.0
+  },
+  "seed": 42,
+  "cv_MAE": 76.2962801704527,
+  "cv_RMSE": 124.55922950622444,
+  "warning": "Previously used for exploratory model comparison; not independent confirmatory evidence."
+}
