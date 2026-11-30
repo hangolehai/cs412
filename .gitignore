@@ -2,14 +2,17 @@
 __pycache__/
 *.py[cod]
 .venv/
-.venv-experiment/
+.venv-*/
 venv/
 .env
+.env.*
+.pytest_cache/
+*.log
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Original dataset (place listings.csv.gz in data/)
+# Original dataset (extract to data/listings.csv)
 data/*.csv
 data/*.csv.gz
 data/*.parquet

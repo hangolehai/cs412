@@ -1,10 +1,10 @@
 # Handoff to Le Hai Ha Ngo
 
+**Integration update:** Ha's analysis is complete and incorporated into the final notebook. See [the analysis memo](analysis_memo_for_writer.md). The workflow below is retained as a historical handoff; final report/slides remain outstanding.
+
 ## Final notebook and next contribution
 
-Start from [02_final_analysis.ipynb](../notebooks/02_final_analysis.ipynb), the executed final presentation. All 21 cells ran successfully without retraining or changing experiment artifacts. Sections 5–9 already contain fixed CV, paired ablations, tuning comparisons, final metrics, and prediction diagnostics. See [README section 5](../README.md#5-read-and-run-the-final-research-notebook) for dependencies and kernel setup.
-
-Your additional analysis is still marked pending in section 10. Add reviewed subgroup/data-quality or separately labeled robustness findings there, with source artifacts, group counts, and limitations. Reuse the notebook’s shared preprocessing and manifest alignment; do not duplicate model implementations or overwrite the verified run. Use **actual minus predicted** residuals consistently with section 9 (positive means underprediction). After integration, replace only the completed placeholder text and restart/run all cells. Inspect figures and tables visually before final submission; independent visual QA was not completed during initial notebook creation.
+Start from [02_final_analysis.ipynb](../notebooks/02_final_analysis.ipynb), the executed final presentation. The original notebook cells ran successfully without retraining or changing experiment artifacts. Sections 5–9 already contain fixed CV, paired ablations, tuning comparisons, final metrics, and prediction diagnostics. See [README notebook instructions](../README.md#run-the-final-notebook) for dependencies and kernel setup.
 
 
 Import load_and_clean and engineer_features from airbnb_experiment.data. Call cleaned, filtering = load_and_clean('data/listings.csv'), then frame, groups = engineer_features(cleaned). Preserve the dataframe index: it is the raw CSV row index, not listing ID.

@@ -1,177 +1,126 @@
-﻿# CS 412 — Airbnb Price Prediction
+﻿# Airbnb Price Prediction Using Machine Learning
+## Evaluating the Impact of Location and Amenities
 
-Predict Chicago Airbnb advertised nightly prices and measure how location and amenities improve Linear Regression, Random Forest, and XGBoost models.
+**Research question:** How much do location and amenity features improve prediction accuracy for advertised nightly Airbnb listing prices in Chicago?
 
-**Start with the saved-results checks below. You do not need to retrain models to review this project.** Run every command from the repository root (the folder containing `airbnb_experiment`, `tests`, and this README).
+Start with the executed [final notebook](notebooks/02_final_analysis.ipynb). Viewing its saved results needs no training. The selected **XGBoost B+L+A** model has reused-holdout **MAE $77.32, RMSE $131.62, and R² 0.6264**. R² is the coefficient of determination, not Pearson R.
 
-## 1. Get the project and dataset
+## Team
 
-Install Git and Python 3.12. The recorded experiment used Python 3.12.13; exact numerical reproducibility across operating systems is not guaranteed.
+- **Viet Thai Nguyen:** validation, tuning, verification, integration, reproducibility.
+- **Le Hai Ha Ngo:** data quality, error analysis, feature importance, robustness.
+- **Le Gia Han Dang:** final report, literature review, presentation, documentation (team-reported contribution; final report/slides are not yet present in this checkout).
 
-Clone the repository, then check out the branch containing the completed validation work:
+## Data and methodology
 
-```text
-git clone https://github.com/hangolehai/cs412.git
-cd cs412
-git switch validation
-```
+Source: [Inside Airbnb data downloads](https://insideairbnb.com/get-the-data/), Chicago September 2026 detailed listings snapshot (September 19–20). Download the detailed `listings.csv.gz`, not the summary CSV, and extract it to **`data/listings.csv`**. If that exact snapshot is unavailable, obtain the original from the team or request archived data from Inside Airbnb. Raw data is ignored and is **not included in Git**.
 
-The maintainer must push `validation` before this checkout works for collaborators. If the work has been merged into `main`, use `main` instead. Existing collaborators can use their current checkout containing `airbnb_experiment` and `results/final_experiment`.
-
-Obtain the **same detailed Inside Airbnb Chicago September 19–20, 2026 snapshot** from the project team. The dataset is intentionally excluded from Git. Extract `listings.csv.gz` if supplied and put the uncompressed file here:
-
-```text
-cs412/
-  data/
-    listings.csv
-```
-
-Do not use the summary listings file or a newer snapshot. The expected file has 8,695 rows and 90 columns. Its SHA-256 is:
+The expected uncompressed CSV has 8,695 rows and 90 columns, with SHA-256:
 
 ```text
 b5e7d07466bb09494e3b4ab14b52469c0e6760c1d439ac48eb6b7d0af8510e8f
 ```
 
-The notebook and tests require this exact `data/listings.csv` path. Verification checks its hash; matching row counts alone are insufficient.
+Removing missing/unparseable prices and retaining prices from $20 through $1,500 yields **7,373** listings: **5,898 training / 1,475 test**. The original split, shuffled five-fold training CV, estimator seeds, and search seed are 42. Numeric median/categorical mode imputation and one-hot encoding are fitted within folds.
 
-## 2. Set up Python
+Linear Regression, Random Forest, and XGBoost use four feature groups: B (property, capacity, review, host), B+L (coordinates, neighbourhood, downtown distance), B+A (seven amenity flags and count), and B+L+A. Fixed-setting comparisons isolate feature additions. RF/XGBoost tuning evaluates 12 candidates per algorithm/group (96 total); selection minimizes CV MAE with documented tie-breaks.
 
-Use the recorded experiment dependencies for the core workflow. `pytest` is installed separately because it was not included in the run's package snapshot. These commands use the environment's Python directly, so activation is unnecessary.
+Fixed-setting XGBoost CV shows location reduces baseline MAE by $8.73 (9.70%); amenities added after location reduce it another $3.82 (4.69%). These are descriptive paired comparisons. [Detailed ablation findings](reports/feature_ablation_interpretation.md) and [analysis findings](reports/analysis_memo_for_writer.md) explain overlap, expensive-listing underprediction, permutation importance, and robustness.
 
-### Windows — PowerShell
+## Repository
+
+```text
+README.md                       Primary entry point
+requirements.txt                Recorded core + validated review dependencies
+.gitignore
+ airbnb_experiment/             Preprocessing, runner, verification, comparison
+ analysis/                      Data audit, error, OOF, importance, robustness scripts
+ notebooks/
+   02_final_analysis.ipynb       Final saved-results notebook
+   CS412_Airbnb_Cursor_Ready.ipynb  Preserved preliminary experiment
+ results/
+   final_experiment/            Authoritative CV, tuning, split, prediction artifacts
+   analysis/                    Saved analysis tables and report figures
+   *.csv, *.png                 Preserved preliminary results
+ reports/                       Methodology, analysis and historical handoffs
+ presentation/                  Delivery status; final slides still missing
+ tests/                         Parser, parity, experiment and artifact checks
+ data/listings.csv              Local input, ignored by Git
+```
+
+## Setup
+
+Run commands from the repository root. The validated environment is **Python 3.12.13**. Use Python 3.12; do not silently upgrade recorded dependencies. Create a fresh environment:
+
+Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv-experiment
-.\.venv-experiment\Scripts\python.exe -m pip install --upgrade pip
-.\.venv-experiment\Scripts\python.exe -m pip install -r results/final_experiment/requirements.txt
-.\.venv-experiment\Scripts\python.exe -m pip install pytest
+.\.venv-experiment\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-If `py` is unavailable, use `python` after checking `python --version` reports Python 3.12. Do not copy a virtual environment from another computer; create it locally.
-
-### macOS — Terminal
-
-With Python 3.12 installed:
+macOS/Linux:
 
 ```bash
 python3.12 -m venv .venv-experiment
-./.venv-experiment/bin/python -m pip install --upgrade pip
-./.venv-experiment/bin/python -m pip install -r results/final_experiment/requirements.txt
-./.venv-experiment/bin/python -m pip install pytest
+source .venv-experiment/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-If XGBoost reports a missing `libomp` library, install the OpenMP runtime using Homebrew, then retry:
+If activation is unavailable, invoke `.venv-experiment/Scripts/python.exe` on Windows or `.venv-experiment/bin/python` on macOS/Linux directly. The core pins come from [the recorded environment](results/final_experiment/requirements.txt). Cross-platform numerical identity is not guaranteed; macOS XGBoost may require `brew install libomp`. These cleanup checks were run on Windows.
+
+## Verify saved results
 
 ```bash
-brew install libomp
+python -m pytest tests -q
+python -m airbnb_experiment --stage verify
+python -m airbnb_experiment --stage compare
 ```
 
-If a recorded package version cannot be installed on your platform, save the error and contact the Technical Lead. Do not silently replace the pinned versions and describe the environment as an exact reproduction.
+Verification checks source hash, filtering, split/folds, CV aggregates, tuning records, selection and predictions. Compare regenerates only the three derived ablation/comparison CSVs. Decimal prediction serialization causes approximately 1e-7 dollar differences; the verifier allows 1e-6. Neither command trains models.
 
-## 3. Verify the saved experiment — no training
+## Run the final notebook
 
-### Windows — PowerShell
-
-```powershell
-.\.venv-experiment\Scripts\python.exe -m airbnb_experiment --stage verify
-.\.venv-experiment\Scripts\python.exe -m pytest tests -q -p no:cacheprovider
-.\.venv-experiment\Scripts\python.exe -m airbnb_experiment --stage compare
-```
-
-### macOS — Terminal
+Read [02_final_analysis.ipynb](notebooks/02_final_analysis.ipynb) directly, or install the optional Jupyter UI in the environment above:
 
 ```bash
-./.venv-experiment/bin/python -m airbnb_experiment --stage verify
-./.venv-experiment/bin/python -m pytest tests -q -p no:cacheprovider
-./.venv-experiment/bin/python -m airbnb_experiment --stage compare
+python -m pip install jupyter
+python -m ipykernel install --user --name cs412-airbnb --display-name "CS412 Airbnb"
+python -m jupyter notebook
 ```
 
-Expected results:
+Choose **CS412 Airbnb**, then Restart Kernel and Run All Cells. Execution requires the exact dataset and saved outputs. It verifies results and displays CV, ablations, model selection, diagnostics, data quality, OOF importance and robustness without fitting models or overwriting experiment artifacts.
 
-- `verify` prints approximately MAE **77.31576556**, RMSE **131.62172774**, and R² **0.6264175153**, and exits successfully. It checks filtering, split/folds, CV aggregates, tuning records, selection, and the source hash.
-- The current suite reports **8 passed**. It includes preprocessing parity against the notebook. The suite does not rerun the experiment; one existing test fits a tiny synthetic pipeline.
-- `compare` writes `feature_ablation.csv`, `feature_interactions.csv`, and `feature_improvements.csv` inside `results/final_experiment/`. Successful execution may print nothing. It replaces these derived comparison files, not the original CV scores or predictions.
+Keep the preliminary notebook as a reference. Running it trains preliminary models and overwrites preliminary outputs; use a separate checkout for that workflow.
 
-The recorded final evaluation differs from decimal-CSV recomputation by about 1e-7 dollars due to float32 serialization; this is within the verifier's 1e-6 tolerance. R² is the coefficient of determination, not Pearson correlation.
-
-## 4. Optional: rerun the complete experiment
-
-This performs fixed-setting five-fold CV, hyperparameter search, model selection, and final evaluation. **Always choose a fresh output directory.** The recorded run took about 76.8 minutes; your runtime may differ substantially.
-
-Windows:
-
-```powershell
-.\.venv-experiment\Scripts\python.exe -m airbnb_experiment --stage full --output results/my_experiment
-```
-
-macOS:
+## Optional reproduction of training
 
 ```bash
-./.venv-experiment/bin/python -m airbnb_experiment --stage full --output results/my_experiment
+python -m airbnb_experiment --stage full --output results/my_experiment
+python -m airbnb_experiment --stage verify --output results/my_experiment
+python -m airbnb_experiment --stage compare --output results/my_experiment
 ```
 
-After completion, run `--stage verify --output results/my_experiment` and `--stage compare --output results/my_experiment` using the same Python command. The pytest suite checks the reference `results/final_experiment` directory.
+Full tuning took about **77 minutes** in the recorded run and is unnecessary for viewing or verifying results. Always use a fresh output directory. Omitting `--stage` starts full training. No serialized trained model is included.
 
-Supported stages are `verify`, `compare`, and `full`. Omitting `--stage` starts the full workflow. Use `--help` to inspect options. Completed runs cannot be overwritten. If a run fails partway through, keep its outputs for diagnosis and choose another fresh directory for a retry.
+Analysis modules are runnable from the root as `python -m analysis.audit`, `analysis.holdout_errors`, `analysis.oof`, `analysis.importance`, and `analysis.robustness` (each with `python -m`). They write under `results/analysis/`; OOF, importance and robustness refit models. Use a separate checkout to reproduce these without replacing saved reference artifacts. Read the [analysis memo](reports/analysis_memo_for_writer.md) for local-refit differences.
 
-## 5. Read and run the final research notebook
+## Limitations
 
-Start with [02_final_analysis.ipynb](notebooks/02_final_analysis.ipynb), the executed presentation of the verified experiments. Its eleven sections cover preprocessing, all twelve fixed configurations, paired feature ablations, tuning, reused-holdout evaluation, prediction diagnostics, limitations, and reproducibility. All 21 cells executed successfully; the original notebook and final experiment artifacts remained unchanged. Reading saved outputs requires no execution.
+- The holdout was previously explored; its scores are not independent confirmatory evidence.
+- Selection CV and selected-model OOF results have model-selection optimism.
+- Near-duplicate listings cross the split: 81 groups / 316 rows; no deduplication was applied.
+- One city and one date do not establish future, new-host or new-city performance.
+- Advertised nightly price is not transaction price or revenue; filtering changes the population.
+- Predictive importance and correlation do not imply causation or statistical significance.
+- Local robustness/OOF refits differ slightly from original scores and do not replace the selected model or saved experiment.
 
-Install notebook extras in the same environment:
+## Documentation and submission deliverables
 
-Windows:
+- [Validation methodology](reports/validation_methods.md), [preprocessing parity](reports/preprocessing_parity.md), [data-quality audit](reports/data_quality_audit.md).
+- [Detailed artifact/provenance notes](README_reproducibility.md).
+- [Final report status](reports/submission_status.md): final report and literature-review document have not been supplied in Git.
+- [Presentation status](presentation/STATUS.md): final slides have not been supplied in Git.
 
-```powershell
-.\.venv-experiment\Scripts\python.exe -m pip install matplotlib jupyter ipykernel nbformat nbclient
-.\.venv-experiment\Scripts\python.exe -m ipykernel install --user --name cs412-airbnb --display-name "CS412 Airbnb"
-.\.venv-experiment\Scripts\python.exe -m jupyter notebook
-```
-
-macOS:
-
-```bash
-./.venv-experiment/bin/python -m pip install matplotlib jupyter ipykernel nbformat nbclient
-./.venv-experiment/bin/python -m ipykernel install --user --name cs412-airbnb --display-name "CS412 Airbnb"
-./.venv-experiment/bin/python -m jupyter notebook
-```
-
-Open `notebooks/02_final_analysis.ipynb`, choose the **CS412 Airbnb** kernel, and use **Restart Kernel and Run All Cells**. The exact dataset and saved outputs are required. This notebook imports shared preprocessing, verifies artifacts, and produces inline plots without training or writing experiment results. Ha’s additional analysis remains explicitly pending in section 10. Residuals are defined as **actual minus predicted**.
-
-For preliminary exploration only, open `notebooks/CS412_Airbnb_Cursor_Ready.ipynb` and choose the **CS412 Airbnb** kernel. Reading saved notebook outputs requires no execution. Before running cells, save a separate notebook copy: execution trains preliminary models and writes files under `results/`, potentially replacing preliminary figures and tables. Preserve the original notebook and results for comparison.
-
-## 6. Find and interpret the outputs
-
-- `results/final_experiment/cv_summary.csv`: twelve fixed-setting configurations; metric means and sample SD.
-- `cv_fold_results.csv`: the 60 individual fixed-setting fold evaluations.
-- `tuning_results.csv`: 96 search candidates; negative MAE/RMSE scores and population SD follow sklearn conventions.
-- `selected_model_params.json`: selected configuration and tuning parameters.
-- `final_evaluation.csv` and `final_predictions.csv`: reused-holdout metrics and row-level predictions.
-- `train_manifest.csv` and `test_manifest.csv`: raw CSV row indices, split order, and training-fold assignments.
-- `filtering_log.csv`, `metadata.json`, `requirements.txt`: exclusions, source hash, run settings, recorded software versions, and runtime.
-- `feature_ablation.csv` and `feature_interactions.csv`: paired fixed-setting feature comparisons.
-- `verification_provenance.json`: current audit hashes, not a historical run timestamp.
-
-No serialized trained model is included. See [the analysis handoff](reports/handoff_to_analysis.md) if a single selected-model refit is needed.
-
-## 7. Research notes and team documentation
-
-The holdout was used in preliminary comparisons, so final scores are **reused-holdout evaluation**, not independent confirmatory evidence. Selection CV can be optimistic. Fixed-setting feature gains are descriptive predictive associations, not causal effects or proof of statistical significance.
-
-- [Detailed reproducibility notes](README_reproducibility.md)
-- [Validation methodology](reports/validation_methods.md)
-- [Notebook preprocessing parity](reports/preprocessing_parity.md)
-- [Feature-ablation findings](reports/feature_ablation_interpretation.md)
-- [Ha: analysis handoff](reports/handoff_to_analysis.md)
-- [Han: report-writing handoff](reports/handoff_to_writer.md)
-
-## Troubleshooting
-
-- **File not found:** confirm you are in the repository root and the dataset is `data/listings.csv`, not a nested folder or `.csv.gz` file.
-- **Dataset hash mismatch:** obtain the original snapshot; do not disable the check to validate a different dataset.
-- **No module named ...:** install dependencies with the same environment Python used to run the command.
-- **Parity test fails:** preserve the error and check notebook/preprocessing changes before editing either version.
-- **Completed runs are immutable:** supply a new `--output` directory for training.
-- **macOS XGBoost library error:** check the OpenMP runtime installation described above.
-
-Windows verification was executed during the project audit. macOS commands follow the same Python module interfaces, but were not executed on a Mac during that audit.
+The status links resolve to delivery notes, not to finished report/slides. Add the actual deliverables and replace these links before submission.

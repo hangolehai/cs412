@@ -1,12 +1,12 @@
 # Handoff to Le Gia Han Dang
 
+**Integration update:** Ha's analysis is complete and incorporated into the final notebook. See [the analysis memo](analysis_memo_for_writer.md). The workflow below is retained as a historical handoff; final report/slides remain outstanding.
+
 ## Final presentation available
 
-Use [02_final_analysis.ipynb](../notebooks/02_final_analysis.ipynb) as the main research narrative and figure/table source. It contains all eleven planned sections and 21 successfully executed cells. The Python modules and saved artifacts remain authoritative; the notebook imports preprocessing and reads verified results without retraining. The original notebook remains preliminary. See [README section 5](../README.md#5-read-and-run-the-final-research-notebook) for execution instructions.
+Use [02_final_analysis.ipynb](../notebooks/02_final_analysis.ipynb) as the main research narrative and figure/table source. It contains all eleven planned sections with saved executed outputs. The Python modules and saved artifacts remain authoritative; the notebook imports preprocessing and reads verified results without retraining. The original notebook remains preliminary. See [README notebook instructions](../README.md#run-the-final-notebook) for execution instructions.
 
 Sections 5–6 provide fixed-setting CV and feature-ablation evidence; section 7 presents tuning and selection; sections 8–9 label the reused holdout and provide diagnostics. Preserve the captions’ SD-versus-confidence-interval distinction, the R² label, and the actual-minus-predicted residual convention. Use the executed, artifact-derived values rather than typing new numerical claims from memory.
-
-Ha’s additional analysis remains pending in section 10; do not describe it as completed. Review rendered figures and tables before submission, since independent visual QA was not completed during initial notebook creation. The original notebook and final artifact hashes were unchanged by execution.
 
 
 Verified counts: 8,695 raw listings; 7,373 retained; 5,898 training; 1,475 test. Removed 1,243 missing/unparseable prices, zero nonpositive prices, 10 below $20 and 69 above $1,500.
